@@ -1,5 +1,6 @@
 enable wgpu_mesh_shader;
 enable wgpu_ray_tracing_pipeline;
+enable wgpu_f64;
 
 @group(0) @binding(0) var<uniform> a: f32;
 @group(0) @binding(1) var<uniform> b: f32;
@@ -19,7 +20,7 @@ enable wgpu_ray_tracing_pipeline;
 @group(0) @binding(15) var<uniform> p: u32;
 
 fn inner() -> f32 {
-    return d;
+    return f32(d);
 }
 
 fn inner_double() -> f64 {

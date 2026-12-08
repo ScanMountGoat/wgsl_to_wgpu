@@ -396,6 +396,8 @@ mod tests {
     #[test]
     fn write_all_structs_skip_stage_outputs() {
         let source = indoc! {r#"
+            enable wgpu_f64;
+
             struct Input0 {
                 a: u32,
                 b: i32,
@@ -499,6 +501,8 @@ mod tests {
         // Structs used only for vertex inputs don't require layout validation.
         // Correctly specifying the offsets is handled by the buffer layout itself.
         let source = indoc! {r#"
+            enable wgpu_f64;
+
             struct Input0 {
                 a: u32,
                 b: i32,

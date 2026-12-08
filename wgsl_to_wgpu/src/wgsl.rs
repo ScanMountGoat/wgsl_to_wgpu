@@ -199,6 +199,7 @@ where
             ..
         } => todo!(),
         naga::TypeInner::CooperativeMatrix { .. } => todo!(),
+        naga::TypeInner::HitObject => todo!(),
     }
 }
 

@@ -453,7 +453,7 @@ impl Module {
         if let Some(options) = options.validate.as_ref() {
             naga::valid::Validator::new(ValidationFlags::all(), options.capabilities)
                 .validate(&module)
-                .map_err(|error| CreateModuleError::ValidationError { error })?;
+                .map_err(|error| CreateModuleError::ValidationError { error: *error })?;
         }
 
         // Use the WGSL memory layout provided by naga.
@@ -804,6 +804,8 @@ mod test {
     #[test]
     fn create_shader_module_overrides() {
         let source = indoc! {r#"
+            enable wgpu_f64;
+
             override b1: bool = true;
             override b2: bool = false;
             override b3: bool;
@@ -952,6 +954,8 @@ mod test {
     #[test]
     fn write_vertex_module_single_input_float64() {
         let source = indoc! {r#"
+            enable wgpu_f64;
+
             struct VertexInput0 {
                 @location(0) a: f64,
                 @location(1) b: vec2<f64>,

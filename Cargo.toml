@@ -7,9 +7,9 @@ members = ["wgsl_to_wgpu", "example", "wgsl_to_wgpu/test_compile"]
 edition = "2024"
 
 [workspace.dependencies]
-wgpu = "30.0"
-wgpu-types = "30.0"
-naga = "30.0"
+wgpu = "31.0"
+wgpu-types = "31.0"
+naga = "31.0"
 glam = "0.33.2"
 encase = "0.12"
 bytemuck = "1.25"

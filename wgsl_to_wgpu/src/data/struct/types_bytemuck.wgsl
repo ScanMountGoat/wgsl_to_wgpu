@@ -1,4 +1,5 @@
 enable f16;
+enable wgpu_f64;
 
 struct Scalars {
     a: u32,

@@ -121,6 +121,7 @@ impl State {
                 format: wgpu::TextureFormat::Rgba8Unorm,
                 usage: wgpu::TextureUsages::TEXTURE_BINDING,
                 view_formats: &[],
+                texture_binding_view_dimension: None,
             },
             wgpu::util::TextureDataOrder::LayerMajor,
             bytemuck::cast_slice(&[
@@ -323,7 +324,7 @@ impl State {
 
         drop(render_pass);
 
-        let submission_index = self.queue.submit(iter::once(encoder.finish()));
+        let submission_index = self.queue.submit(iter::once(encoder.finish())).unwrap();
         self.device
             .poll(wgpu::PollType::Wait {
                 submission_index: Some(submission_index),
